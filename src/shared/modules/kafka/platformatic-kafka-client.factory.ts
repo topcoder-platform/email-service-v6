@@ -111,7 +111,8 @@ export class PlatformaticKafkaClientFactory
       sessionTimeout: kafka.sessionTimeout,
       heartbeatInterval: kafka.heartbeatInterval,
       retries: false,
-      ...(mskIamOptions(kafka.brokers) ?? (kafka.sslEnabled ? { tls: this.buildTlsOptions() } : {})),
+      ...(mskIamOptions(kafka.brokers) ??
+        (kafka.sslEnabled ? { tls: this.buildTlsOptions() } : {})),
     };
     const platformaticKafka = await this.moduleLoader();
     return new platformaticKafka.Consumer(options);
@@ -140,7 +141,8 @@ export class PlatformaticKafkaClientFactory
       // The email-sent event is best-effort: a failed send is logged, not
       // retried, so a broker outage never holds up email delivery.
       retries: false,
-      ...(mskIamOptions(kafka.brokers) ?? (kafka.sslEnabled ? { tls: this.buildTlsOptions() } : {})),
+      ...(mskIamOptions(kafka.brokers) ??
+        (kafka.sslEnabled ? { tls: this.buildTlsOptions() } : {})),
     };
     const platformaticKafka = await this.moduleLoader();
     return new platformaticKafka.Producer(options);

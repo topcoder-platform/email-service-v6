@@ -346,10 +346,9 @@ export function validateEmailServiceEnv(
     'DISABLE_KAFKA',
     false,
   );
-  const kafkaSslEnabled = environment.MSK_IAM_BROKERS === undefined && parseBoolean(
-    environment.KAFKA_SSL_ENABLED,
-    'KAFKA_SSL_ENABLED',
-  );
+  const kafkaSslEnabled =
+    environment.MSK_IAM_BROKERS === undefined &&
+    parseBoolean(environment.KAFKA_SSL_ENABLED, 'KAFKA_SSL_ENABLED');
   const kafkaCaCertificateWasSupplied = environment.KAFKA_CA_CERT !== undefined;
   const kafkaCaCertificate = normalizePemNewlines(environment.KAFKA_CA_CERT);
 
