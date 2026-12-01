@@ -346,7 +346,7 @@ export function validateEmailServiceEnv(
     'DISABLE_KAFKA',
     false,
   );
-  const kafkaSslEnabled = parseBoolean(
+  const kafkaSslEnabled = environment.MSK_IAM_BROKERS === undefined && parseBoolean(
     environment.KAFKA_SSL_ENABLED,
     'KAFKA_SSL_ENABLED',
   );
@@ -372,7 +372,7 @@ export function validateEmailServiceEnv(
       DEFAULT_EMAIL_RETRY_MAX_AGE_MS,
     ),
     KAFKA_URL: parseCommaSeparatedList(
-      environment.KAFKA_URL,
+      environment.MSK_IAM_BROKERS ?? environment.KAFKA_URL,
       'KAFKA_URL',
       disableKafka,
     ),

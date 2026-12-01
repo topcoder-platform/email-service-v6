@@ -370,3 +370,7 @@ Topcoder library uses an immutable revision. Legacy tooling uses a tested
 minimatch compatibility adapter. Run `pnpm audit`, `pnpm lint`, `pnpm build`,
 `pnpm test --runInBand` and `pnpm test:dependency-compat` for dependency changes.
 The Docker build runs these code checks before pruning development packages.
+
+## Amazon MSK on ECS
+
+ECS injects `/config/common/global-appvar/MSK_IAM_BROKERS` as `MSK_IAM_BROKERS`. Set this SecureString to the comma-separated private IAM bootstrap addresses returned by MSK for the task region. The client verifies the broker certificate and signs each SASL/OAUTHBEARER handshake with its ECS task role. Provision its topic and consumer-group permissions before deployment. Local Kafka development can continue to use the existing broker settings.
