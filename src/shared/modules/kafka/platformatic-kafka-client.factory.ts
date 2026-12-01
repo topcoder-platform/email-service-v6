@@ -1,3 +1,4 @@
+import { mskIamOptions } from './msk-iam';
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import type {
   ConsumerOptions,
@@ -110,7 +111,8 @@ export class PlatformaticKafkaClientFactory
       sessionTimeout: kafka.sessionTimeout,
       heartbeatInterval: kafka.heartbeatInterval,
       retries: false,
-      ...(kafka.sslEnabled ? { tls: this.buildTlsOptions() } : {}),
+      ...(mskIamOptions(kafka.brokers) ??
+        (kafka.sslEnabled ? { tls: this.buildTlsOptions() } : {})),
     };
     const platformaticKafka = await this.moduleLoader();
     return new platformaticKafka.Consumer(options);
@@ -139,7 +141,8 @@ export class PlatformaticKafkaClientFactory
       // The email-sent event is best-effort: a failed send is logged, not
       // retried, so a broker outage never holds up email delivery.
       retries: false,
-      ...(kafka.sslEnabled ? { tls: this.buildTlsOptions() } : {}),
+      ...(mskIamOptions(kafka.brokers) ??
+        (kafka.sslEnabled ? { tls: this.buildTlsOptions() } : {})),
     };
     const platformaticKafka = await this.moduleLoader();
     return new platformaticKafka.Producer(options);
