@@ -1,6 +1,7 @@
 packages:
   - .
 overrides:
+  cross-spawn@^7: 7.1.0
   deepmerge: file:tools/deepmerge-compat
   '@hono/node-server': 2.0.10
   axios: 1.21.0
