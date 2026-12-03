@@ -1,6 +1,7 @@
 packages:
-- .
+  - .
 overrides:
+  cross-spawn@^7: 7.1.0
   deepmerge: file:tools/deepmerge-compat
   '@hono/node-server': 2.0.10
   axios: 1.21.0
@@ -45,3 +46,8 @@ allowBuilds:
   prisma: true
   unrs-resolver: true
 blockExoticSubdeps: false
+minimumReleaseAgeExclude:
+  - '@nestjs/common@12.6.3'
+  - '@nestjs/core@12.6.3'
+  - '@nestjs/platform-express@12.6.3'
+  - '@nestjs/testing@12.6.3'
