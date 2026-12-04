@@ -15,5 +15,8 @@
   "branch": "develop",
   "images": {
     "email-service-v6": "email-service-v6"
+  },
+  "imageUsers": {
+    "email-service-v6": "app"
   }
 }
