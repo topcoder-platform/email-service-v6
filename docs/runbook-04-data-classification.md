@@ -1,5 +1,11 @@
 # email-service-v6 — Data flow and classification
 
+## Personally identifiable information (PII)
+
+**Email content and recipients.** Messages can include recipient addresses and names, CC and BCC lists, personalized text or template data, and attachments. An attachment may itself be a document containing PII. The worker stores the normalized payload and recipients in the EmailAttempt table and sends the message to SendGrid. [schema.prisma](../prisma/schema.prisma) · [README.md](../README.md)
+
+**Delivery history.** Provider message IDs, attempt times and status can be linked back to a recipient through the attempt record. Limit access to retries and delivery evidence, and omit addresses, message bodies and attachments from general diagnostics. [sendgrid-delivery.service.ts](../src/shared/modules/email-processing/sendgrid-delivery.service.ts)
+
 ## Data in motion
 
 Decode the bus envelope or legacy payload, validate recipients, resolve the template and persist a PENDING attempt. Send to the provider, record SUCCESS or FAILED and emit a sent event for correlated accepted mail. The scheduler retries eligible FAILED rows within its window.
